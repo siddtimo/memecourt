@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MemeCourt ⚖️ — Memes on Trial</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>" />
+</head>
+<body>
+<header>
+  <h1>⚖️ MemeCourt</h1>
+  <p class="tagline">Memes go on trial. You are the jury. Judge Giggles has the final word.</p>
+  <div id="stats" class="stats"></div>
+</header>
+
+<section id="daily" class="daily"></section>
+
+<main>
+  <section class="panel">
+    <h2>📜 File a New Case</h2>
+    <form id="caseForm">
+      <input name="title" placeholder="Case title — e.g. The Group Project Ghost" maxlength="90" required />
+      <input name="defendant" placeholder="Defendant — who/what is on trial?" maxlength="60" />
+      <textarea name="caption" placeholder="The meme caption… make the jury laugh 😂" maxlength="280" required></textarea>
+      <input name="image" placeholder="Meme image URL (optional)" type="url" />
+      <button type="submit">🔨 Bring it to court</button>
+      <p id="formMsg" class="msg"></p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>🏆 Hall of Fame</h2><ol id="fame" class="board"></ol>
+    <h2>💀 Wall of Shame</h2><ol id="shame" class="board"></ol>
+  </section>
+</main>
+
+<section class="controls">
+  <input id="search" placeholder="🔍 Search cases, defendants, captions…" />
+  <select id="sort">
+    <option value="new">Newest first</option>
+    <option value="funny">Most 😂 votes</option>
+    <option value="score">Highest humor score</option>
+    <option value="controversial">Most controversial</option>
+  </select>
+  <select id="filter">
+    <option value="">All verdicts</option>
+    <option value="acquitted">🎉 Acquitted</option>
+    <option value="guilty">💀 Guilty</option>
+    <option value="hung">🤔 Hung jury</option>
+    <option value="pending">⏳ Deliberating</option>
+  </select>
+</section>
+
+<section id="cases" class="grid"></section>
+<footer>Built with Node + Express · No memes were harmed · <span id="year"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>
